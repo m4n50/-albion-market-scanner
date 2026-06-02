@@ -8,29 +8,53 @@ Searches profitable opportunities between cities using the Albion Online Data AP
 
 ## Features
 
-- Multi-city comparison
-- Multiple item scanning
-- Profit calculation
-- ROI calculation
-- Quantity simulation
-- Total investment calculation
-- Total profit calculation
-- Minimum ROI filter
-- Maximum investment filter
-- Result limiting
+* Compare prices between Albion cities
+* Search profitable trade opportunities
+* ROI calculation
+* Profit calculation
+* Quantity simulation
+* Total investment calculation
+* Total profit calculation
+* Budget filtering
+* Result limiting
+* Request validation
+* Structured error responses
+* Interactive Swagger/OpenAPI documentation
+* Integration tests
+* Unit tests
+* Type-safe city selection using Java Enums
+
+---
+
+## Validation
+
+The API validates request parameters before processing.
+
+Examples:
+
+* Quantity must be greater than or equal to 1
+* Maximum investment must be greater than 0
+* Cities are validated using a Java Enum
+* Invalid requests return structured error responses
 
 ---
 
 ## Architecture
 
 ```text
+HTTP Request
+    ↓
 MarketController
-        ↓
+    ↓
 MarketService
-        ↓
+    ↓
 AlbionMarketClient
-        ↓
-Albion Data API
+    ↓
+Albion Online Data API
+    ↓
+Opportunity Calculation
+    ↓
+JSON Response
 ```
 
 ---
@@ -50,11 +74,17 @@ Run the application:
 mvn spring-boot:run
 ```
 
-## Swagger UI
+## API Documentation
 
-Open:
+---
+
+Swagger UI is available at:
 
 http://localhost:8080/swagger-ui/index.html
+
+OpenAPI specification:
+
+http://localhost:8080/v3/api-docs
 
 ---
 
@@ -80,6 +110,7 @@ Error example:
 
 ## Future Work
 
+- 
 - Enchantments
 - Transport weight
 - Black Market integration

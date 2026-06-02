@@ -1,6 +1,7 @@
 package com.brunomanso.albion.client;
 
 import com.brunomanso.albion.dto.AlbionPriceResponseDTO;
+import com.brunomanso.albion.model.City;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 
@@ -12,8 +13,13 @@ public class AlbionMarketClient {
         private final RestTemplate restTemplate = new RestTemplate();
         private final String BASE_URL = "https://west.albion-online-data.com/api/v2/stats/prices/";
 
-        public List<AlbionPriceResponseDTO> getPrices(String itemId, List<String> cities){
-                String locations = String.join(",", cities);
+        public List<AlbionPriceResponseDTO> getPrices(
+                String itemId,
+                List<City> cities
+        ){
+                String locations = cities.stream()
+                        .map(City::getApiName)
+                        .collect(java.util.stream.Collectors.joining(","));
 
                 String url = BASE_URL
                              + itemId

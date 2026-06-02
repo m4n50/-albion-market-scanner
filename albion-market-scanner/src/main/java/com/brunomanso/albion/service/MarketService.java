@@ -3,6 +3,7 @@ package com.brunomanso.albion.service;
 import com.brunomanso.albion.client.AlbionMarketClient;
 import com.brunomanso.albion.dto.AlbionPriceResponseDTO;
 import com.brunomanso.albion.dto.OpportunityDTO;
+import com.brunomanso.albion.model.City;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -17,7 +18,7 @@ public class MarketService {
     }
 
     public List<OpportunityDTO> getBestOpportunities(
-           List<String> cities,
+           List<City> cities,
            List<String> itemIds,
            double minProfit,
            int maxInvestment,
@@ -32,8 +33,6 @@ public class MarketService {
             List<AlbionPriceResponseDTO> prices = albionMarketClient.getPrices(itemId, cities);
 
             for(AlbionPriceResponseDTO source : prices) {
-
-                System.out.println(source.getItemId());
 
                 for(AlbionPriceResponseDTO target : prices) {
 

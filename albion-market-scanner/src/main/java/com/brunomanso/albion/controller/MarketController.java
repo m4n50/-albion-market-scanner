@@ -1,6 +1,7 @@
 package com.brunomanso.albion.controller;
 
 import com.brunomanso.albion.dto.OpportunityDTO;
+import com.brunomanso.albion.model.City;
 import com.brunomanso.albion.service.MarketService;
 
 import jakarta.validation.constraints.Min;
@@ -53,15 +54,27 @@ public class MarketController {
     })
     public List<OpportunityDTO> getBestOpportunities(
             @Parameter(
-                    description = "Cities to compare",
-                    example = "Thetford"
+                    description = """
+                    Cities to compare.
+                    You may provide multiple values.
+                    """
             )
             @RequestParam
-            List<String> cities,
+            List<City> cities,
 
             @Parameter(
-                    description = "Albion item identifier",
-                    example = "T4_BAG"
+                    description = """
+                    Albion item IDs.
+            
+                    Examples:
+            
+                    T4_BAG,
+                    T4_CAPE,
+                    T5_PLANKS,
+                    T6_PLANKS,
+                    T4_HIDE,
+                    T5_HIDE,
+                    """
             )
             @RequestParam
             List<String> itemIds,
